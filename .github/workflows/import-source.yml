@@ -1,8 +1,6 @@
 name: import-source
 
-# 这个工作流的唯一目的：把本地构建出来的源码包一次性导进仓库，
-# 让仓库里立刻有完整代码（服务器无法直接 git push 时用这条通道）。
-# 导入完成后可以把它删掉，不影响仓库其它内容。
+# 把本地构建的源码包导进仓库（服务器不能直接 push 时走这条通道）。
 on:
   push:
     branches: [ main ]
@@ -13,40 +11,40 @@ permissions:
 
 jobs:
   import:
-    # 自己推上去的提交不再触发，避免死循环
     if: "!startsWith(github.event.head_commit.message || '', 'import source')"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: 取源码包
+      - name: 取源码包并铺开
         run: |
-          curl -sSL --max-time 180 -o src.zip "https://aka.doubaocdn.com/s/1Xz1WrPOw7"
-          ls -l src.zip
-          unzip -q src.zip -d _src
-          ls _src
-
-      - name: 铺到仓库根目录
-        run: |
+          set -x
+          echo "=== 开始 $(date -u) ===" > import-log.txt
+          curl -sSL --max-time 240 -o src.zip "https://aka.doubaocdn.com/s/1Xz1WrPOw7" >> import-log.txt 2>&1 || echo "curl 失败" >> import-log.txt
+          echo "size: $(wc -c < src.zip 2>/dev/null)" >> import-log.txt
+          file src.zip >> import-log.txt 2>&1 || true
+          unzip -q src.zip -d _src >> import-log.txt 2>&1 || echo "unzip 失败" >> import-log.txt
+          ls _src >> import-log.txt 2>&1 || true
           if [ -d _src/daozhan ]; then cp -r _src/daozhan/. . ; else cp -r _src/. . ; fi
           rm -rf _src src.zip
+          ls -la >> import-log.txt 2>&1 || true
 
       - name: 提交
         run: |
+          set -x
           git config user.name "daozhan-bot"
           git config user.email "bot@users.noreply.github.com"
           git add -A
-          if git diff --cached --quiet; then echo "没有变化"; exit 0; fi
-          git commit -m "import source 0.9.7 (Kotlin + Compose, MapLibre, 线路资产)"
-          git push
+          if git diff --cached --quiet; then echo "没有变化" >> import-log.txt; fi
+          git commit -m "import source 0.9.7 (Kotlin + Compose, MapLibre, 线路资产)" || echo "commit 失败" >> import-log.txt
+          git push || echo "push 失败" >> import-log.txt
 
-      - name: 建 Release 并挂 APK
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: \u628a日志也提交（无论成败）
+        if: always()
         run: |
-          if gh release view v0.9.7 >/dev/null 2>&1; then echo "release 已存在"; exit 0; fi
-          curl -sSL --max-time 300 -o daozhan-v0.9.7.apk "https://aka.doubaocdn.com/s/gUmFcv8giw"
-          gh release create v0.9.7 daozhan-v0.9.7.apk \
-            --title "到站 0.9.7" \
-            --notes "结束要密码、暂停彻底放行、自动检查更新、白名单搜索、枣庄 6 条线路、中国/外国分组"
+          set -x
+          git config user.name "daozhan-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A import-log.txt 2>/dev/null || true
+          git commit -m "import log" -o import-log.txt 2>/dev/null || git commit -m "import log" 2>/dev/null || true
+          git push 2>/dev/null || true
