@@ -1,0 +1,16 @@
+{
+  "version": "0.9.9",
+  "code": 27,
+  "notes": [
+    "没设密码就绝不问密码：结束/暂停的密码闸只看这一趟有没有设过",
+    "出发前不再直接甩键盘：先给两个一样大的选择——不设直接出发，或者设一个",
+    "清掉上一趟残留的临时密码（进程被系统收掉时没来得及清），不再拿你没输过的密码拦你",
+    "密码输错不再把面板静默关掉，当场说一句「密码不对，再试一次」",
+    "通用密码还在，但只在忘了本趟密码时兜底"
+  ],
+  "apk": "https://aka.doubaocdn.com/s/HCes8YFmiY",
+  "apk_local": "./download/daozhan.apk",
+  "sha256": "08526b36c9f9289c",
+  "page": "https://dcno4kph7dmi.doubao.link/app/app_17mybcaz5cu",
+  "updated": "2026-12-31"
+}
