@@ -1,17 +1,16 @@
 {
-  "version": "0.9.9",
-  "code": 27,
+  "version": "0.10.0",
+  "code": 28,
   "notes": [
-    "没设密码就绝不问密码：结束/暂停的密码闸只看这一趟有没有设过",
-    "出发前不再直接甩键盘：先给两个一样大的选择——不设直接出发，或者设一个",
-    "清掉上一趟残留的临时密码（进程被系统收掉时没来得及清），不再拿你没输过的密码拦你",
-    "密码输错不再把面板静默关掉，当场说一句「密码不对，再试一次」",
-    "通用密码还在，但只在忘了本趟密码时兜底"
+    "自定义时长现在能填小时：0–180 小时，小时和分钟分开调",
+    "合计 0 分不能出发，按钮会灰掉并提示至少 1 分钟",
+    "超过一小时的地方（剩余时间、停顿页、票面）都带小时位，不再显示成 10800:00",
+    "整小时显示成「3 小时」，带零头显示「3 小时 30 分」或「3:30」"
   ],
-  "apk": "https://aka.doubaocdn.com/s/HCes8YFmiY",
-  "src": "https://aka.doubaocdn.com/s/OjGsWfUIqw",
-  "sha256": "08526b36c9f9289c",
-  "size": "30,798,043 字节",
+  "apk": "https://aka.doubaocdn.com/s/utXCUXdEW7",
+  "src": "https://aka.doubaocdn.com/s/eb06Gg2PMd",
+  "sha256": "cbd0f65e5b0ce404",
+  "size": "30,798,051 字节",
   "page": "https://dcno4kph7dmi.doubao.link/app/app_17mybcaz5cu",
   "updated": "2026-12-31"
 }
